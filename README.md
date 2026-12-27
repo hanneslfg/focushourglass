@@ -1,24 +1,42 @@
-# Focus Hourglass
+# focus hourglass
 
-Build a minimal productivity timer web app called Hourglass.
+**your time is running out. stop pretending it isn't.**
 
-The centerpiece of the page is a visual hourglass animation that runs in real time as the timer counts down. The sand flows from top to bottom as time passes. When the timer hits zero, the hourglass is empty and a subtle completion animation plays.
+a focus timer built on memento mori: three 90-minute blocks a day, one task per block, and an hourglass that empties while you work.
 
-Before starting the timer, the user must type what they are working on in a single input field (one word or short sentence, max 60 characters). This is mandatory — the timer cannot start without it. 
+[open the app](https://focushourglass.vercel.app)
 
-The user sets a custom duration (default 90 minutes) using a simple +/- control or manual input in minutes.
+![focus hourglass](docs/app.jpg)
 
-Below the hourglass, there are three controls: Start, Pause, and Complete. Start begins the timer and locks the task label. Pause freezes the hourglass mid-flow. Complete ends the session early and triggers the completion state. Is the time up? Ask done? If yes, complete; if no, let the user add extra time till the one thing is done. 
+## what it does
 
-The design is minimal, with a dark background and a white color palette for the hourglass. No clutter. small sidebar. No navigation. Just the hourglass, the task, and the timer. Think Notion meets a luxury watch interface.
+- **name the task first.** the timer does not start until you write down what you are working on.
+- **watch the sand.** the hourglass drains in real time, and pausing freezes it mid-flow.
+- **finish the thing.** when time is up, you either mark the task done or add time until it is.
+- **look back.** a calendar and analytics show the minutes you were focused, and on what.
+- **remember the deadline.** a live countdown of the time you have left.
 
-There is a calendar function where you see what you have done every day of the month, and you see the minutes you were actually focused, you can click in and see what you said you did.
+available in english, german, french and spanish.
 
-www.focushourglass.com
+## stack
+
+| | |
+|:--|:--|
+| app | react 19, tanstack start, typescript, tailwind |
+| data and accounts | supabase |
+| payments | stripe |
+| email | resend |
+| hosting | vercel |
+
+the first versions were generated with lovable. it now runs on vercel.
+
+## run it
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone https://github.com/hanneslfg/focushourglass
+cd focushourglass
+npm install
 npm run dev
 ```
+
+payments and email need their own keys: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `HG_SUPABASE_URL`, `HG_SUPABASE_SERVICE_ROLE_KEY`.
