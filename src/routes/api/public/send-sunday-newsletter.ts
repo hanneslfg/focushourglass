@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSupabaseEnv } from "@/lib/supabase-env";
 
 /**
  * Weekly Sunday recap newsletter.
@@ -131,8 +132,8 @@ export const Route = createFileRoute("/api/public/send-sunday-newsletter")({
         const cronSecret = process.env.NEWSLETTER_CRON_SECRET;
         const resendKey = process.env.RESEND_API_KEY;
         const unsubSecret = process.env.NEWSLETTER_UNSUB_SECRET;
-        const url = process.env.HG_SUPABASE_URL;
-        const serviceKey = process.env.HG_SUPABASE_SERVICE_ROLE_KEY;
+        const url = getSupabaseEnv().url;
+        const serviceKey = getSupabaseEnv().serviceKey;
 
         if (!cronSecret || !resendKey || !unsubSecret || !url || !serviceKey) {
           console.error("[newsletter] missing env configuration");

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSupabaseEnv } from "@/lib/supabase-env";
 
 /**
  * Stripe webhook. Configure in Stripe dashboard with:
@@ -72,8 +73,8 @@ async function setPremium(
   trialEndsAt?: string | null,
   extra?: { stripeCustomerId?: string | null; subscriptionStatus?: string | null },
 ) {
-  const url = process.env.HG_SUPABASE_URL;
-  const serviceKey = process.env.HG_SUPABASE_SERVICE_ROLE_KEY;
+  const url = getSupabaseEnv().url;
+  const serviceKey = getSupabaseEnv().serviceKey;
   if (!url || !serviceKey) {
     console.error("[stripe-webhook] Supabase env missing");
     throw new Error("Supabase not configured");
@@ -148,8 +149,8 @@ async function userIdFromCustomer(customerId: string): Promise<string> {
     if (metaId) return metaId;
     const email = cust.email;
     if (!email) return "";
-    const url = process.env.HG_SUPABASE_URL;
-    const serviceKey = process.env.HG_SUPABASE_SERVICE_ROLE_KEY;
+    const url = getSupabaseEnv().url;
+    const serviceKey = getSupabaseEnv().serviceKey;
     if (!url || !serviceKey) return "";
     const p = await fetch(
       `${url}/rest/v1/profiles?select=user_id&email=eq.${encodeURIComponent(email)}&limit=1`,

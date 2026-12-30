@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getSupabaseEnv } from "@/lib/supabase-env";
 
 /**
  * One-click unsubscribe for the weekly newsletter.
@@ -29,8 +30,8 @@ async function verifyToken(token: string, secret: string): Promise<string | null
 
 async function unsubscribe(token: string | null) {
   const secret = process.env.NEWSLETTER_UNSUB_SECRET;
-  const url = process.env.HG_SUPABASE_URL;
-  const serviceKey = process.env.HG_SUPABASE_SERVICE_ROLE_KEY;
+  const url = getSupabaseEnv().url;
+  const serviceKey = getSupabaseEnv().serviceKey;
   if (!secret || !url || !serviceKey) {
     console.error("[unsubscribe] missing env configuration");
     return { ok: false, status: 500, message: "Not configured" };

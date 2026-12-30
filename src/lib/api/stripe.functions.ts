@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getSupabaseEnv } from "@/lib/supabase-env";
 
 /**
  * Product ID → allowed plan mapping. Only these three IDs can be checked out.
@@ -80,8 +81,8 @@ async function verifySupabaseUser(accessToken: string): Promise<{
   id: string;
   email: string | null;
 }> {
-  const url = process.env.HG_SUPABASE_URL;
-  const anon = process.env.HG_SUPABASE_ANON_KEY;
+  const url = getSupabaseEnv().url;
+  const anon = getSupabaseEnv().anonKey;
   if (!url || !anon) {
     console.error("[stripe] SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY missing on server");
     throw new Error("Server auth not configured");
@@ -185,9 +186,9 @@ async function resolveCustomerId(user: {
   id: string;
   email: string | null;
 }): Promise<string | null> {
-  const url = process.env.HG_SUPABASE_URL;
-  const anon = process.env.HG_SUPABASE_ANON_KEY;
-  const service = process.env.HG_SUPABASE_SERVICE_ROLE_KEY;
+  const url = getSupabaseEnv().url;
+  const anon = getSupabaseEnv().anonKey;
+  const service = getSupabaseEnv().serviceKey;
   if (url && anon) {
     try {
       const key = service || anon;
